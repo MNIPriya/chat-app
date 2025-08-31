@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Application with Login & Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Chat Application</h1>
+
+    <!-- Login Form -->
+    <div id="login-section">
+      <h2>Login</h2>
+      <input type="text" id="login-username" class="form-control" placeholder="Enter Username" required>
+      <div class="password-container">
+        <input type="password" id="login-password" class="form-control" placeholder="Enter Password" required>
+        <button type="button" onclick="togglePasswordVisibility('login-password')">👁️</button>
+      </div>
+      <button class="button" onclick="login()">Login</button>
+      <p>Don't have an account? <button class="switch-button" onclick="toggleToSignUp()">Sign Up</button></p>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signup-section" class="hidden">
+      <h2>Sign Up</h2>
+      <input type="text" id="signup-username" class="form-control" placeholder="Enter Username" required>
+      <input type="email" id="signup-email" class="form-control" placeholder="Enter Email" required>
+      <input type="tel" id="signup-phone" class="form-control" placeholder="Enter Phone Number" required>
+      <div class="password-container">
+        <input type="password" id="signup-password" class="form-control" placeholder="Enter Password" required>
+        <button type="button" onclick="togglePasswordVisibility('signup-password')">👁️</button>
+      </div>
+      <button class="button" onclick="signup()">Sign Up</button>
+      <p>Already have an account? <button class="switch-button" onclick="toggleToLogin()">Login</button></p>
+    </div>
+
+    <!-- Chat Section -->
+    <div id="chat-section" class="hidden">
+      <h2>Welcome to Chat!</h2>
+      <div id="chat-box"></div>
+      <input type="text" id="chat-input" class="form-control" placeholder="Type your message..." onkeydown="if(event.key === 'Enter') sendMessage()">
+      <button class="button" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
